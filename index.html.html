@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>উজিরপুর উপজেলা — বরিশাল</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@300;400;600;700&family=Noto+Sans+Bengali:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-deep: #071a0e;
+  --green-dark: #0c2a18;
+  --green-mid: #1a5c35;
+  --green-light: #2d8a52;
+  --gold: #c8a84b;
+  --gold-light: #e8cf80;
+  --gold-dim: #7a6128;
+  --water: #1a3d5c;
+  --water-light: #2980b9;
+  --white: #f5f0e8;
+  --white-dim: rgba(245,240,232,0.55);
+  --white-faint: rgba(245,240,232,0.2);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--green-deep);
+  overflow: hidden;
+  font-family: 'Noto Serif Bengali', serif;
+  cursor: default;
+}
+
+/* GRAIN */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 200;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* VIGNETTE */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 199;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.7) 100%);
+}
+
+/* CINEMATIC BARS */
+#bar-top, #bar-bottom {
+  position: fixed; left: 0; right: 0;
+  height: 55px;
+  background: #020a04;
+  z-index: 300;
+}
+#bar-top { top: 0; }
+#bar-bottom { bottom: 0; }
+
+/* SLIDES */
+#slider { width: 100%; height: 100vh; position: relative; }
+
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.9s ease;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ANIMATED WATER BACKGROUND */
+.water-bg {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+}
+.water-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(29,120,80,0.15);
+  transform: translate(-50%, -50%);
+  animation: waterRipple 8s ease-out infinite;
+}
+@keyframes waterRipple {
+  0% { width: 0; height: 0; opacity: 0.5; }
+  100% { width: 600px; height: 600px; opacity: 0; }
+}
+
+/* FLOATING PARTICLES */
+.particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(0) translateX(0); }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-80vh) translateX(30px); }
+}
+
+/* CONTENT */
+.content {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 3rem 2rem;
+  max-width: 860px;
+  width: 100%;
+}
+
+/* DECORATIVE LINE */
+.deco-line {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.8rem;
+  margin: 1.2rem auto;
+}
+.deco-line::before, .deco-line::after {
+  content: '';
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+  opacity: 0;
+  transition: opacity 0.8s ease, max-width 0.8s ease;
+}
+.deco-line::after { background: linear-gradient(to left, transparent, var(--gold)); }
+.deco-diamond {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+.active .deco-line::before, .active .deco-line::after { opacity: 1; max-width: 120px; }
+.active .deco-diamond { opacity: 1; }
+
+/* LABEL */
+.label {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+.active .label { opacity: 1; transform: translateY(0); }
+
+/* MAIN HEADING */
+.main-h {
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+}
+.main-h .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.main-h .line:nth-child(1) { transition-delay: 0.15s; }
+.main-h .line:nth-child(2) { transition-delay: 0.3s; }
+.active .main-h .line { opacity: 1; transform: translateY(0); }
+
+/* SUB HEADING */
+.sub-h {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: clamp(0.8rem, 1.8vw, 1.1rem);
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s;
+}
+.active .sub-h { opacity: 1; transform: translateX(0); }
+
+/* BODY TEXT */
+.body-t {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  font-weight: 300;
+  color: var(--white-dim);
+  line-height: 2.2;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
+}
+.active .body-t { opacity: 1; transform: translateY(0); }
+
+/* STAT CARDS */
+.stats-row {
+  display: flex; justify-content: center;
+  gap: 1.5rem; flex-wrap: wrap;
+  margin-top: 1.8rem;
+}
+.stat-card {
+  border: 1px solid rgba(200,168,75,0.25);
+  padding: 1.2rem 1.8rem;
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  background: rgba(7,26,14,0.6);
+}
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.5s ease;
+}
+.active .stat-card::before { transform: scaleX(1); }
+.stat-card:nth-child(1) { transition-delay: 0.3s; }
+.stat-card:nth-child(2) { transition-delay: 0.45s; }
+.stat-card:nth-child(3) { transition-delay: 0.6s; }
+.stat-card:nth-child(4) { transition-delay: 0.75s; }
+.active .stat-card { opacity: 1; transform: translateY(0) scale(1); }
+.stat-n {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-l {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-dim);
+  margin-top: 0.4rem;
+}
+
+/* INFO GRID */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  max-width: 680px;
+  margin: 1.5rem auto 0;
+}
+.grid-divider {
+  background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+  width: 1px;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.4s;
+}
+.active .grid-divider { opacity: 1; }
+.info-col {
+  padding: 0 2rem;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.info-col:nth-child(1) { transition-delay: 0.25s; }
+.info-col:nth-child(3) { transition-delay: 0.45s; }
+.active .info-col { opacity: 1; transform: translateY(0); }
+.info-label {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.info-text {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.75rem;
+  color: var(--white-dim);
+  line-height: 2.1;
+  font-weight: 300;
+}
+
+/* SPOT CARDS */
+.spots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 720px;
+  margin-left: auto; margin-right: auto;
+}
+.spot-card {
+  padding: 1.4rem 1rem;
+  border: 1px solid rgba(200,168,75,0.18);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  background: rgba(7,26,14,0.5);
+  cursor: default;
+}
+.spot-card:nth-child(1) { transition-delay: 0.15s; }
+.spot-card:nth-child(2) { transition-delay: 0.3s; }
+.spot-card:nth-child(3) { transition-delay: 0.45s; }
+.spot-card:nth-child(4) { transition-delay: 0.6s; }
+.spot-card:nth-child(5) { transition-delay: 0.75s; }
+.spot-card:nth-child(6) { transition-delay: 0.9s; }
+.active .spot-card { opacity: 1; transform: translateY(0); }
+.spot-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 2px; height: 0;
+  background: var(--gold);
+  transition: height 0.4s ease;
+}
+.active .spot-card::after { height: 100%; }
+.spot-icon { font-size: 1.4rem; margin-bottom: 0.5rem; display: block; }
+.spot-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.spot-desc {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.58rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.05em;
+}
+
+/* RELIGION BARS */
+.rel-bars { margin-top: 1.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+.rel-row {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.rel-row:nth-child(1) { transition-delay: 0.3s; }
+.rel-row:nth-child(2) { transition-delay: 0.5s; }
+.rel-row:nth-child(3) { transition-delay: 0.7s; }
+.active .rel-row { opacity: 1; transform: translateX(0); }
+.rel-name {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.7rem;
+  color: var(--white-dim);
+  min-width: 70px;
+  text-align: right;
+}
+.rel-bar-wrap {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.rel-bar {
+  height: 100%;
+  border-radius: 2px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+.active .rel-bar { width: var(--w); }
+.rel-pct {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.65rem;
+  color: var(--gold);
+  min-width: 35px;
+}
+
+/* HISTORY QUOTES */
+.hist-quote {
+  border-left: 2px solid var(--gold);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem auto;
+  max-width: 580px;
+  text-align: left;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: opacity 0.7s ease 0.4s, transform 0.7s ease 0.4s;
+  background: rgba(200,168,75,0.05);
+}
+.active .hist-quote { opacity: 1; transform: translateX(0); }
+.hist-text {
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  color: var(--white);
+  line-height: 2;
+  font-style: italic;
+  font-weight: 300;
+}
+.hist-source {
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.55rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.2em;
+  margin-top: 0.5rem;
+}
+
+/* SLIDE BACKGROUNDS */
+#s1 .water-bg { background: radial-gradient(ellipse 80% 80% at 50% 60%, #102a1a 0%, #071a0e 70%); }
+#s2 .water-bg { background: radial-gradient(ellipse 60% 60% at 30% 40%, #12240e, #071a0e); }
+#s3 .water-bg { background: linear-gradient(160deg, #071a0e 0%, #0c2215 50%, #071018 100%); }
+#s4 .water-bg { background: radial-gradient(ellipse at 70% 60%, #0e1a20, #071a0e); }
+#s5 .water-bg { background: linear-gradient(135deg, #0a2010, #0c1a2a); }
+#s6 .water-bg { background: radial-gradient(ellipse at 40% 50%, #162808, #071a0e); }
+#s7 .water-bg { background: linear-gradient(180deg, #071a0e, #0e1a0c); }
+#s8 .water-bg { background: radial-gradient(ellipse at 50% 30%, #1a0808, #071a0e); }
+
+/* BIG DECORATIVE NUMBER */
+.deco-num {
+  position: absolute;
+  font-size: clamp(10rem, 28vw, 22rem);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200,168,75,0.07);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  user-select: none;
+}
+.active .deco-num { opacity: 1; }
+
+/* CORNER MARKS */
+.c-mark {
+  position: absolute;
+  width: 35px; height: 35px;
+  z-index: 8;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.8s;
+}
+.active .c-mark { opacity: 1; }
+.c-mark::before, .c-mark::after { content: ''; position: absolute; background: rgba(200,168,75,0.4); }
+.c-mark.tl { top: 4.5rem; left: 2rem; }
+.c-mark.br { bottom: 4.5rem; right: 2rem; }
+.c-mark.tl::before { top: 0; left: 0; width: 35px; height: 1px; }
+.c-mark.tl::after { top: 0; left: 0; width: 1px; height: 35px; }
+.c-mark.br::before { bottom: 0; right: 0; width: 35px; height: 1px; }
+.c-mark.br::after { bottom: 0; right: 0; width: 1px; height: 35px; }
+
+/* NAV DOTS */
+#nav-dots {
+  position: fixed;
+  right: 1.5rem; top: 50%;
+  transform: translateY(-50%);
+  z-index: 400;
+  display: flex; flex-direction: column; gap: 0.55rem;
+}
+.dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.dot.on {
+  background: var(--gold);
+  transform: scale(1.6);
+}
+.dot.on::after {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dim);
+}
+
+/* PROGRESS */
+#prog {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--green-light), var(--gold));
+  z-index: 400;
+  transition: width 0.5s ease;
+}
+
+/* COUNTER */
+#ctr {
+  position: fixed;
+  bottom: 1.2rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.4em;
+  color: var(--gold-dim);
+}
+
+/* LOGO */
+#logo {
+  position: fixed;
+  top: 1.3rem; left: 2rem;
+  z-index: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  opacity: 0.7;
+  font-family: 'Noto Sans Bengali', sans-serif;
+}
+
+/* ARROW BUTTONS */
+.arr-btn {
+  position: fixed; bottom: 1rem; z-index: 400;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Noto Sans Bengali', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  padding: 0.5rem;
+  transition: color 0.3s;
+}
+.arr-btn:hover { color: var(--gold); }
+#prev { left: calc(50% - 5rem); }
+#next { right: calc(50% - 5rem); }
+
+/* SLIDE-IN ANIMATION HELPER */
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.active .reveal { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.3s !important; }
+.reveal-d2 { transition-delay: 0.5s !important; }
+.reveal-d3 { transition-delay: 0.7s !important; }
+.reveal-d4 { transition-delay: 0.9s !important; }
+
+/* WATER LILY DECORATION */
+.shapla {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* OUTRO GLOW */
+#s8 .content { position: relative; }
+#s8 .content::before {
+  content: '';
+  position: absolute; inset: -60px;
+  background: radial-gradient(ellipse at center, rgba(200,168,75,0.05), transparent 70%);
+  z-index: -1;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .spots-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row { gap: 0.8rem; }
+  .stat-card { padding: 1rem 1.2rem; min-width: 90px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .grid-divider { display: none; }
+  .c-mark { display: none; }
+  #bar-top, #bar-bottom { height: 40px; }
+}
+</style>
+</head>
+<body>
+
+<div id="bar-top"></div>
+<div id="bar-bottom"></div>
+<div id="logo">উজিরপুর ● বরিশাল</div>
+<div id="prog"></div>
+<div id="ctr">০১ / ০৮</div>
+
+<div id="nav-dots">
+  <div class="dot on" onclick="goTo(0)"></div>
+  <div class="dot" onclick="goTo(1)"></div>
+  <div class="dot" onclick="goTo(2)"></div>
+  <div class="dot" onclick="goTo(3)"></div>
+  <div class="dot" onclick="goTo(4)"></div>
+  <div class="dot" onclick="goTo(5)"></div>
+  <div class="dot" onclick="goTo(6)"></div>
+  <div class="dot" onclick="goTo(7)"></div>
+</div>
+
+<button class="arr-btn" id="prev" onclick="go(-1)">◀ পূর্ববর্তী</button>
+<button class="arr-btn" id="next" onclick="go(1)">পরবর্তী ▶</button>
+
+<div id="slider">
+
+  <!-- S1: OPENING -->
+  <div class="slide active" id="s1">
+    <div class="water-bg"></div>
+    <div class="particles" id="p1"></div>
+    <div class="shapla" style="top:20%;left:8%;animation-delay:-2s">🪷</div>
+    <div class="shapla" style="bottom:25%;right:10%;animation-delay:-4s;font-size:2rem">🪷</div>
+    <div class="c-mark tl"></div>
+    <div class="c-mark br"></div>
+
+    <!-- Water rings -->
+    <div class="water-bg" style="position:absolute;inset:0;z-index:1;overflow:hidden">
+      <div class="water-ring" style="left:50%;top:50%;animation-delay:0s"></div>
+      <div class="water-ring" style="left:50%;top:50%;animation-delay:2.5s"></div>
+      <div class="water-ring" style="left:50%;top:50%;animation-delay:5s"></div>
+    </div>
+
+    <div class="content">
+      <div class="label">বরিশাল জেলা — বাংলাদেশ</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line">উজিরপুর</span>
+        <span class="line" style="font-size:0.55em;color:var(--gold-light);font-weight:400">উপজেলা</span>
+      </div>
+      <div class="deco-line" style="margin-top:0.5rem"><div class="deco-diamond"></div></div>
+      <div class="sub-h">সবুজে ঘেরা, নদীর তীরে, ইতিহাসের কোলে</div>
+      <div class="body-t" style="margin-top:1rem;font-size:0.7rem;letter-spacing:0.08em">
+        আয়তন: ২৪৮.৩৬ বর্গ কিমি &nbsp;|&nbsp; জনসংখ্যা: ২,৩৪,৯৫৯ &nbsp;|&nbsp; উপজেলা প্রতিষ্ঠা: ১৯৮৩
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: NAME ORIGIN -->
+  <div class="slide" id="s2">
+    <div class="water-bg"></div>
+    <div class="deco-num" style="right:-0.05em;bottom:-0.1em">০২</div>
+
+    <div class="content">
+      <div class="label">নামের ইতিহাস</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line" style="font-size:0.8em">উজিরপুর</span>
+        <span class="line" style="font-size:0.42em;color:var(--gold-light);font-weight:300">নামকরণের কাহিনি</span>
+      </div>
+
+      <div class="hist-quote">
+        <div class="hist-text">পর্তুগিজ আমলে "উজির-আল-মামুন" নামক এক জলদস্যু সন্ধ্যা নদীতে বসবাস করতেন। তার নাম থেকেই এলাকার নাম হয় <strong style="color:var(--gold)">উজিরপুর</strong>।</div>
+        <div class="hist-source">— কিংবদন্তি (পর্তুগিজ আমল)</div>
+      </div>
+
+      <div class="hist-quote" style="transition-delay:0.7s;border-left-color:var(--green-light)">
+        <div class="hist-text">অন্য মতে, মুর্শিদাবাদ নবাবের উজির <strong style="color:var(--gold)">"ফকির মোহাম্মদ"</strong> দীর্ঘকাল এই অঞ্চলে বসবাস করতেন — তার নাম থেকেই উজিরপুর নামের উদ্ভব।</div>
+        <div class="hist-source">— প্রচলিত জনশ্রুতি</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: GEOGRAPHY -->
+  <div class="slide" id="s3">
+    <div class="water-bg"></div>
+    <div class="deco-num" style="left:-0.05em;top:-0.1em">০৩</div>
+    <div class="c-mark tl"></div>
+    <div class="c-mark br"></div>
+
+    <div class="content">
+      <div class="label">ভৌগোলিক অবস্থান</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line" style="font-size:0.7em">অবস্থান ও</span>
+        <span class="line" style="font-size:0.7em">সীমানা</span>
+      </div>
+
+      <div class="info-grid" style="margin-top:1.5rem">
+        <div class="info-col">
+          <div class="info-label">সীমানা</div>
+          <div class="info-text">
+            উত্তরে: আগৈলঝারা ও গৌরনদী<br>
+            দক্ষিণে: বানারীপাড়া ও ঝালকাঠি<br>
+            পূর্বে: বাবুগঞ্জ উপজেলা<br>
+            পশ্চিমে: কোটালিপাড়া ও নাজিরপুর
+          </div>
+        </div>
+        <div class="grid-divider"></div>
+        <div class="info-col">
+          <div class="info-label">নদ-নদী</div>
+          <div class="info-text">
+            🌊 সন্ধ্যা নদী (প্রধান)<br>
+            🌊 সুগন্ধা নদী<br>
+            🌊 উজিরপুর নদী<br>
+            🌊 কালিজিরা নদী<br>
+            🌊 হুন্দা নদী
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row" style="margin-top:1.5rem">
+        <div class="stat-card">
+          <div class="stat-n">২৪৮</div>
+          <div class="stat-l">বর্গ কি.মি. আয়তন</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">৯</div>
+          <div class="stat-l">ইউনিয়ন</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">১২৫</div>
+          <div class="stat-l">গ্রাম</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4: POPULATION -->
+  <div class="slide" id="s4">
+    <div class="water-bg"></div>
+    <div class="deco-num" style="right:-0.05em;bottom:-0.1em">০৪</div>
+
+    <div class="content">
+      <div class="label">জনসংখ্যা ও ধর্ম</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line" style="font-size:0.65em">জনগোষ্ঠী</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-n">২,৩৪,৯৫৯</div>
+          <div class="stat-l">মোট জনসংখ্যা</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">১,১৩,৫২৯</div>
+          <div class="stat-l">পুরুষ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">১,২১,৪৩০</div>
+          <div class="stat-l">মহিলা</div>
+        </div>
+      </div>
+
+      <div class="rel-bars">
+        <div class="rel-row">
+          <div class="rel-name">মুসলিম</div>
+          <div class="rel-bar-wrap">
+            <div class="rel-bar" style="--w:72%;background:linear-gradient(to right,var(--green-mid),var(--green-light))"></div>
+          </div>
+          <div class="rel-pct">৭২%</div>
+        </div>
+        <div class="rel-row">
+          <div class="rel-name">হিন্দু</div>
+          <div class="rel-bar-wrap">
+            <div class="rel-bar" style="--w:24%;background:linear-gradient(to right,var(--gold-dim),var(--gold))"></div>
+          </div>
+          <div class="rel-pct">২৪%</div>
+        </div>
+        <div class="rel-row">
+          <div class="rel-name">খ্রিস্টান</div>
+          <div class="rel-bar-wrap">
+            <div class="rel-bar" style="--w:4%;background:linear-gradient(to right,#1a4a6a,var(--water-light))"></div>
+          </div>
+          <div class="rel-pct">৪%</div>
+        </div>
+      </div>
+
+      <div class="body-t" style="margin-top:1rem;font-size:0.68rem">
+        ৪৬০টি মসজিদ &nbsp;|&nbsp; ১০৫টি মন্দির &nbsp;|&nbsp; ১৯টি গির্জা
+      </div>
+    </div>
+  </div>
+
+  <!-- S5: EDUCATION -->
+  <div class="slide" id="s5">
+    <div class="water-bg"></div>
+    <div class="deco-num" style="left:-0.05em;top:-0.1em">০৫</div>
+    <div class="c-mark tl"></div>
+
+    <div class="content">
+      <div class="label">শিক্ষা ও জ্ঞান</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line" style="font-size:0.7em">শিক্ষায়</span>
+        <span class="line" style="font-size:0.7em">অগ্রণী</span>
+      </div>
+
+      <div class="sub-h">বাংলাদেশের সবচেয়ে বেশি কলেজ সমৃদ্ধ উপজেলাগুলোর একটি</div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-n">৭৮%</div>
+          <div class="stat-l">শিক্ষার হার</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">১৮০</div>
+          <div class="stat-l">সরকারি প্রাথমিক বিদ্যালয়</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">৫০</div>
+          <div class="stat-l">মাধ্যমিক বিদ্যালয়</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">১৩</div>
+          <div class="stat-l">কলেজ</div>
+        </div>
+      </div>
+
+      <div class="body-t" style="margin-top:1rem">
+        সরকারি শেরে বাংলা ডিগ্রী কলেজ, শিকারপুর &nbsp;·&nbsp; উজিরপুর মহিলা কলেজ &nbsp;·&nbsp; ধামুরা ডিগ্রী কলেজ &nbsp;·&nbsp; গুঠিয়া আইডিয়াল ডিগ্রি কলেজ
+      </div>
+    </div>
+  </div>
+
+  <!-- S6: TOURISM -->
+  <div class="slide" id="s6">
+    <div class="water-bg"></div>
+    <div class="shapla" style="top:15%;right:5%;animation-delay:-1s">🪷</div>
+    <div class="shapla" style="bottom:20%;left:6%;animation-delay:-3s;font-size:2.5rem">🪷</div>
+
+    <div class="content">
+      <div class="label">পর্যটন ও দর্শনীয় স্থান</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line" style="font-size:0.65em">দেখার মতো</span>
+        <span class="line" style="font-size:0.65em">স্থানসমূহ</span>
+      </div>
+
+      <div class="spots-grid">
+        <div class="spot-card">
+          <span class="spot-icon">🪷</span>
+          <div class="spot-name">সাতলার শাপলা বিল</div>
+          <div class="spot-desc">লাল শাপলার স্বর্গরাজ্য</div>
+        </div>
+        <div class="spot-card">
+          <span class="spot-icon">🕌</span>
+          <div class="spot-name">গুঠিয়া মসজিদ কমপ্লেক্স</div>
+          <div class="spot-desc">ঐতিহ্যবাহী স্থাপত্য</div>
+        </div>
+        <div class="spot-card">
+          <span class="spot-icon">🛕</span>
+          <div class="spot-name">তারাবাড়ী তারামন্দির</div>
+          <div class="spot-desc">প্রাচীন হিন্দু মন্দির</div>
+        </div>
+        <div class="spot-card">
+          <span class="spot-icon">🌉</span>
+          <div class="spot-name">শিকারপুর সেতু</div>
+          <div class="spot-desc">নদীর উপর ঐতিহাসিক সেতু</div>
+        </div>
+        <div class="spot-card">
+          <span class="spot-icon">🏕️</span>
+          <div class="spot-name">সাতলার ডাকবাংলা</div>
+          <div class="spot-desc">নৈসর্গিক বিশ্রামস্থল</div>
+        </div>
+        <div class="spot-card">
+          <span class="spot-icon">💧</span>
+          <div class="spot-name">জল্লার টাকাবাড়ির বিল</div>
+          <div class="spot-desc">প্রাকৃতিক জলাভূমি</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7: AGRICULTURE -->
+  <div class="slide" id="s7">
+    <div class="water-bg"></div>
+    <div class="deco-num" style="right:-0.05em;bottom:-0.1em">০৭</div>
+    <div class="c-mark br"></div>
+
+    <div class="content">
+      <div class="label">কৃষি ও অর্থনীতি</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line" style="font-size:0.7em">সবুজ</span>
+        <span class="line" style="font-size:0.7em">অর্থনীতি</span>
+      </div>
+
+      <div class="sub-h">উজিরপুরের পান — সারাদেশে বিখ্যাত</div>
+
+      <div class="info-grid" style="margin-top:1.5rem">
+        <div class="info-col">
+          <div class="info-label">প্রধান ফসল</div>
+          <div class="info-text">
+            🌿 পান (বিখ্যাত — দেশব্যাপী)<br>
+            🌾 ধান<br>
+            🐟 মৎস্য চাষ<br>
+            🌱 সবজি চাষ
+          </div>
+        </div>
+        <div class="grid-divider"></div>
+        <div class="info-col">
+          <div class="info-label">নদী পথ</div>
+          <div class="info-text">
+            সন্ধ্যা ও সুগন্ধা নদী দিয়ে মালামাল পরিবহন হয়।<br><br>
+            ঢাকা-বরিশাল মহাসড়কের ইচলাদি টোলপ্লাজা থেকে মাত্র ১.৫ কি.মি. দূরে উজিরপুর।
+          </div>
+        </div>
+      </div>
+
+      <div class="body-t" style="margin-top:1.5rem">
+        ১টি পৌরসভা (২০১৩ সালে প্রতিষ্ঠিত) &nbsp;·&nbsp; ৯টি ইউনিয়ন পরিষদ &nbsp;·&nbsp; ৫২,৯৫৯টি পরিবার
+      </div>
+    </div>
+  </div>
+
+  <!-- S8: CLOSING / HERITAGE -->
+  <div class="slide" id="s8">
+    <div class="water-bg"></div>
+    <div class="particles" id="p8"></div>
+    <div class="shapla" style="top:18%;left:10%;animation-delay:-1s">🪷</div>
+    <div class="shapla" style="bottom:22%;right:8%;animation-delay:-3.5s">🪷</div>
+    <div class="c-mark tl"></div>
+    <div class="c-mark br"></div>
+
+    <!-- Water rings -->
+    <div style="position:absolute;inset:0;z-index:1;overflow:hidden">
+      <div class="water-ring" style="left:50%;top:50%;animation-delay:0s;border-color:rgba(200,168,75,0.1)"></div>
+      <div class="water-ring" style="left:50%;top:50%;animation-delay:3s;border-color:rgba(200,168,75,0.08)"></div>
+    </div>
+
+    <div class="content">
+      <div class="label">ইতিহাস ও গর্ব</div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="main-h">
+        <span class="line" style="font-size:0.65em">মুক্তিযুদ্ধ ও</span>
+        <span class="line" style="font-size:0.65em">ঐতিহ্য</span>
+      </div>
+      <div class="deco-line" style="margin-top:0.5rem"><div class="deco-diamond"></div></div>
+
+      <div class="body-t" style="max-width:580px">
+        ১৯৭১ সালের মহান মুক্তিযুদ্ধে উজিরপুরের জনগণ অসামান্য অবদান রাখেন। ধামুড়া গ্রামে পাকবাহিনীর বিরুদ্ধে সংঘর্ষে বীর মুক্তিযোদ্ধারা দেশের জন্য প্রাণ দেন।
+      </div>
+
+      <div class="stats-row" style="margin-top:1.5rem">
+        <div class="stat-card reveal reveal-d1">
+          <div class="stat-n">১৯০৫</div>
+          <div class="stat-l">স্বদেশী আন্দোলন</div>
+        </div>
+        <div class="stat-card reveal reveal-d2">
+          <div class="stat-n">১৯৭১</div>
+          <div class="stat-l">মহান মুক্তিযুদ্ধ</div>
+        </div>
+        <div class="stat-card reveal reveal-d3">
+          <div class="stat-n">১৯৮৩</div>
+          <div class="stat-l">উপজেলা প্রতিষ্ঠা</div>
+        </div>
+      </div>
+
+      <div class="sub-h" style="margin-top:1.5rem;font-size:1rem;color:var(--gold-light)">
+        🪷 উজিরপুর — আমাদের গর্ব, আমাদের শিকড় 🪷
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slider -->
+
+<script>
+// Particles
+function makeParticles(containerId, count) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = '0';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.opacity = Math.random() * 0.5;
+    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+    if (Math.random() > 0.5) p.style.background = 'var(--green-light)';
+    c.appendChild(p);
+  }
+}
+makeParticles('p1', 25);
+makeParticles('p8', 25);
+
+// Slide logic
+let cur = 0, busy = false;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const prog = document.getElementById('prog');
+const ctr = document.getElementById('ctr');
+
+const bengaliNums = ['০১','০২','০৩','০৪','০৫','০৬','০৭','০৮'];
+
+function updateUI() {
+  ctr.textContent = bengaliNums[cur] + ' / ০৮';
+  prog.style.width = ((cur + 1) / slides.length * 100) + '%';
+  dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+  document.getElementById('prev').style.opacity = cur === 0 ? '0.3' : '1';
+  document.getElementById('next').style.opacity = cur === slides.length - 1 ? '0.3' : '1';
+}
+
+function goTo(idx) {
+  if (idx === cur || busy || idx < 0 || idx >= slides.length) return;
+  busy = true;
+  slides[cur].style.transition = 'opacity 0.6s ease';
+  slides[cur].classList.remove('active');
+  setTimeout(() => {
+    cur = idx;
+    slides[cur].classList.add('active');
+    updateUI();
+    setTimeout(() => busy = false, 900);
+  }, 350);
+}
+
+function go(dir) { goTo(cur + dir); }
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+});
+
+// Touch
+let tx = null;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+document.addEventListener('touchend', e => {
+  if (!tx) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1);
+  tx = null;
+}, {passive:true});
+
+// Wheel
+let wLock = false;
+document.addEventListener('wheel', e => {
+  if (wLock) return;
+  wLock = true;
+  go(e.deltaY > 0 ? 1 : -1);
+  setTimeout(() => wLock = false, 1100);
+}, {passive:true});
+
+updateUI();
+</script>
+</body>
+</html>
